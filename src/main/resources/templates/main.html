@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment Portal</title>
+</head>
+<body>
+    <div align="center">
+        <h1>Assignment Management System</h1>
+        <a href="/insert"><button>Add Assignment</button></a>
+        <a href="/fetch"><button>View Assignments</button></a>
+    </div>
+
+    <!-- Message popup -->
+    <script th:inline="javascript" th:if="${message}">
+        alert(/*[[${message}]]*/ '');
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Assignment</title>
+</head>
+<body>
+    <div align="center">
+        <h1>Add New Assignment</h1>
+
+        <form action="/insert" method="post">
+            <input type="text" name="title" placeholder="Title" required><br><br>
+            <input type="text" name="description" placeholder="Description" required><br><br>
+            <input type="text" name="subject" placeholder="Subject" required><br><br>
+            <input type="text" name="teacherName" placeholder="Teacher Name" required><br><br>
+            <input type="text" name="fileLink" placeholder="File Link "><br><br>
+            <input type="text" name="dueDate" placeholder="Due Date " required><br><br>
+            <input type="number" name="maxMarks" placeholder="Max Marks" required><br><br>
+
+            <button type="submit">Submit Assignment</button>
+        </form>
+    </div>
+</body>
+</html>

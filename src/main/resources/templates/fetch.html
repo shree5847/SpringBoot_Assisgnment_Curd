@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Assignments</title>
+</head>
+<body>
+    <div align="center">
+        <h1>Assignment Records</h1>
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Subject</th>
+                <th>Teacher</th>
+                <th>File</th>
+                <th>Due Date</th>
+                <th>Max Marks</th>
+                <th>Actions</th>
+            </tr>
+
+            <tr th:each="assignment : ${assignments}">
+                <td th:text="${assignment.title}">Title</td>
+                <td th:text="${assignment.description}">Description</td>
+                <td th:text="${assignment.subject}">Subject</td>
+                <td th:text="${assignment.teacherName}">Teacher</td>
+                <td>
+                    <a th:href="${assignment.fileLink}" target="_blank" th:if="${assignment.fileLink}">View</a>
+                    <span th:if="${assignment.fileLink == null}">N/A</span>
+                </td>
+                <td th:text="${assignment.dueDate}">Due Date</td>
+                <td th:text="${assignment.maxMarks}">Max Marks</td>
+                <td>
+                    <a th:href="@{'/edit?id=' + ${assignment.id}}"><button>Edit</button></a>
+                    <a th:href="@{'/delete?id=' + ${assignment.id}}" onclick="return confirm('Are you sure you want to delete this assignment?');"><button>Delete</button></a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
